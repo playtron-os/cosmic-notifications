@@ -8,8 +8,8 @@ PROJECT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "$PROJECT_DIR"
 
 BINARY="cosmic-notifications"
-# Version from main Cargo.toml - use 1.0.2 to match Fedora versioning
-VERSION="${COSMIC_NOTIFICATIONS_VERSION:-1.0.2}"
+# Version from main Cargo.toml
+VERSION="${COSMIC_NOTIFICATIONS_VERSION:-1.0.3}"
 CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-target}"
 RPM_ROOT="${CARGO_TARGET_DIR}/rpm-root"
 RPM_BUILD="${CARGO_TARGET_DIR}/rpm-build"
