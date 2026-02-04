@@ -1,11 +1,12 @@
 Name:           cosmic-notifications
 Epoch:          1
-Version:        %{getenv:COSMIC_NOTIFICATIONS_VERSION}
+Version:        0.1.0
 Release:        1%{?dist}
 Summary:        COSMIC Notifications daemon (Playtron fork)
 
 License:        GPL-3.0-only
 URL:            https://github.com/pop-os/cosmic-notifications
+Source0:        %{name}-%{_arch}.tar.gz
 
 # No BuildRequires - binary is pre-built
 
@@ -21,15 +22,16 @@ This is the Playtron fork with matching cosmic-notifications-util version
 for socket FD communication with cosmic-session.
 
 %prep
+%autosetup -n %{name} -p1
+
 %build
 
 %install
-# COSMIC_NOTIFICATIONS_SOURCE is set by the build script
-install -Dm0755 "%{getenv:COSMIC_NOTIFICATIONS_SOURCE}/target/release/cosmic-notifications" "%{buildroot}%{_bindir}/cosmic-notifications"
-install -Dm0644 "%{getenv:COSMIC_NOTIFICATIONS_SOURCE}/data/com.system76.CosmicNotifications.desktop" "%{buildroot}%{_datadir}/applications/com.system76.CosmicNotifications.desktop"
-install -Dm0644 "%{getenv:COSMIC_NOTIFICATIONS_SOURCE}/data/icons/com.system76.CosmicNotifications.svg" "%{buildroot}%{_datadir}/icons/hicolor/scalable/apps/com.system76.CosmicNotifications.svg"
-install -Dm0644 "%{getenv:COSMIC_NOTIFICATIONS_SOURCE}/data/com.system76.CosmicNotifications.metainfo.xml" "%{buildroot}%{_datadir}/metainfo/com.system76.CosmicNotifications.metainfo.xml"
-install -Dm0644 "%{getenv:COSMIC_NOTIFICATIONS_SOURCE}/LICENSE.md" "%{buildroot}%{_datadir}/licenses/cosmic-notifications/LICENSE.md"
+install -Dm0755 "usr/bin/cosmic-notifications" "%{buildroot}%{_bindir}/cosmic-notifications"
+install -Dm0644 "usr/share/applications/com.system76.CosmicNotifications.desktop" "%{buildroot}%{_datadir}/applications/com.system76.CosmicNotifications.desktop"
+install -Dm0644 "usr/share/icons/hicolor/scalable/apps/com.system76.CosmicNotifications.svg" "%{buildroot}%{_datadir}/icons/hicolor/scalable/apps/com.system76.CosmicNotifications.svg"
+install -Dm0644 "usr/share/metainfo/com.system76.CosmicNotifications.metainfo.xml" "%{buildroot}%{_datadir}/metainfo/com.system76.CosmicNotifications.metainfo.xml"
+install -Dm0644 "usr/share/licenses/cosmic-notifications/LICENSE.md" "%{buildroot}%{_datadir}/licenses/cosmic-notifications/LICENSE.md"
 
 %files
 %license %{_datadir}/licenses/cosmic-notifications/LICENSE.md

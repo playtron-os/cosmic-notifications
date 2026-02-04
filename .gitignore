@@ -24,3 +24,6 @@ debian/*
 !debian/source
 
 dist/
+.task
+.direnv
+.cache
